@@ -15,6 +15,14 @@ app = FastAPI(
     description="Predict customer churn using the trained classification pipeline.",
     version="1.0.0",
 )
+@app.get("/")
+def home():
+    return {
+        "application": "Customer Churn Prediction",
+        "version": "1.1.0",
+        "message": "Welcome to Customer Churn ML API",
+        "status": "running"
+    }
 
 class CustomerInput(BaseModel):
     tenure_months: Optional[float] = Field(default=None, ge=0, le=72)
