@@ -37,7 +37,7 @@ jobs:
       # 5. Run automated tests
       - name: Run automated tests
         run: |
-          pytest -v
+          python -m pytest -v
 
       # 6. Build Docker application
       - name: Build Docker image
